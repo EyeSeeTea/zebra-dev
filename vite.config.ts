@@ -4,6 +4,9 @@ import react from "@vitejs/plugin-react";
 import checker from "vite-plugin-checker";
 import nodePolyfills from "vite-plugin-node-stdlib-browser";
 
+// Vite inlines these in the public bundle. Never add credentials here.
+const publicEnvVars = [];
+
 export default ({ mode }) => {
     const env = { ...process.env, ...loadEnv(mode, process.cwd()) };
     const proxy = getProxy(env);
@@ -30,6 +33,7 @@ export default ({ mode }) => {
             port: parseInt(env.VITE_PORT),
             proxy: proxy,
         },
+        envPrefix: publicEnvVars,
     });
 };
 
